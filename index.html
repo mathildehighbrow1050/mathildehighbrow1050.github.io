@@ -1,37 +1,396 @@
-<!doctype html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>BURNMYWALLET · مهندس برمجيات مستقل</title>
-<meta name="description" content="مهندس برمجيات مستقل. أبني دفتر كلاود، منصة محاسبة وERP سحابية متعددة الشركات، وأنظمة مخازن ومبيعات وتقارير مالية، من قاعدة البيانات إلى الواجهة." />
-<meta name="author" content="Abdelrahman Khamis (BURNMYWALLET)" />
-<link rel="canonical" href="https://burnmywallet.github.io/" />
-<meta name="theme-color" content="#06080B" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="BURNMYWALLET" />
-<meta property="og:title" content="BURNMYWALLET · مهندس برمجيات مستقل" />
-<meta property="og:description" content="مهندس برمجيات مستقل. أبني دفتر كلاود، منصة محاسبة وERP سحابية متعددة الشركات، وأنظمة مخازن ومبيعات وتقارير مالية، من قاعدة البيانات إلى الواجهة." />
-<meta property="og:url" content="https://burnmywallet.github.io/" />
-<meta property="og:image" content="https://burnmywallet.github.io/assets/share.jpg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Abdelrahman Khamis, software engineer" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="BURNMYWALLET · مهندس برمجيات مستقل" />
-<meta name="twitter:description" content="مهندس برمجيات مستقل. أبني دفتر كلاود، منصة محاسبة وERP سحابية متعددة الشركات، وأنظمة مخازن ومبيعات وتقارير مالية، من قاعدة البيانات إلى الواجهة." />
-<meta name="twitter:image" content="https://burnmywallet.github.io/assets/share.jpg" />
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ps-mtp-explorer - Fast USB File Manager for PS4 Consoles</title>
+<meta name="description" content="ps-mtp-explorer is a high-speed USB MTP file manager for jailbroken PS4 consoles by nueex. Browse, copy and manage PS4 files from Windows, and install PKG files directly over USB.">
+<meta name="keywords" content="file-manager, goldhen, mtp, phone-to-ps4, pkg-installation, pkg-installer, ps4, ps4-homebrew, ps4-tools, usb-transfer, ps4 file manager, mtp ps4, install pkg over usb">
+<meta name="author" content="nueex">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6d5efc">
+<link rel="canonical" href="https://github.com/mathildehighbrow1050/ps-mtp-explorer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ps-mtp-explorer - Fast USB File Manager for PS4 Consoles">
+<meta property="og:description" content="High-speed USB MTP file manager supporting direct PKG installation for jailbroken PS4 consoles by nueex.">
+<meta property="og:url" content="https://github.com/mathildehighbrow1050/ps-mtp-explorer">
+<meta property="og:site_name" content="ps-mtp-explorer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ps-mtp-explorer - Fast USB File Manager for PS4 Consoles">
+<meta name="twitter:description" content="Move files between Windows and your PS4 over USB at high speed. Direct PKG installation included.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"BURNMYWALLET","alternateName":"Abdelrahman Khamis","jobTitle":"Independent Software Engineer","url":"https://burnmywallet.github.io/","sameAs":["https://github.com/burnmywallet"],"knowsAbout":["Software engineering","Web applications","Accounting and ERP systems","Multi-tenant SaaS","Inventory and sales systems","Financial reporting","REST APIs"]}
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ps-mtp-explorer",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows",
+  "description": "High-speed USB MTP file manager supporting direct PKG installation for jailbroken PS4 consoles by nueex.",
+  "url": "https://github.com/mathildehighbrow1050/ps-mtp-explorer/releases",
+  "author": {
+    "@type": "Person",
+    "name": "nueex"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
 </script>
-  <script type="module" crossorigin src="/assets/index-54eeee8b.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/style-4faa7faf.css">
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: #eef2f9;
+    background-image: radial-gradient(circle at 15% 0%, #e2e8fb 0%, #eef2f9 45%, #f4f7fc 100%);
+    color: #2a3040;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 40px 20px 70px;
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 12px 34px rgba(22, 32, 62, 0.09), 0 2px 6px rgba(22, 32, 62, 0.05);
+    padding: 42px 46px 46px;
+  }
+
+  h1 {
+    font-size: 2.05rem;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    color: #131a2c;
+    margin: 0 0 18px;
+    font-weight: 800;
+  }
+
+  h2 {
+    font-size: 1.34rem;
+    letter-spacing: -0.01em;
+    color: #1a2745;
+    margin: 2.4rem 0 0.9rem;
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    color: #26324e;
+    margin: 1.6rem 0 0.5rem;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0 0 1.05rem;
+    color: #363d4f;
+  }
+
+  a {
+    color: #4b46d6;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    color: #2f2ab0;
+  }
+
+  ul, ol {
+    margin: 0 0 1.2rem;
+    padding-left: 1.4rem;
+  }
+
+  li {
+    margin-bottom: 0.55rem;
+    color: #363d4f;
+  }
+
+  strong {
+    color: #1b2333;
+  }
+
+  .lead {
+    font-size: 1.1rem;
+    color: #3b4356;
+  }
+
+  .btn-row {
+    text-align: center;
+    margin: 30px 0 12px;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 18px 38px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #7b5cff 0%, #b44cf0 48%, #00c2a8 100%);
+    color: #ffffff !important;
+    font-size: 1.06rem;
+    font-weight: 700;
+    text-decoration: none !important;
+    letter-spacing: 0.01em;
+    box-shadow: 0 10px 24px rgba(112, 80, 245, 0.35), 0 3px 8px rgba(0, 194, 168, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(112, 80, 245, 0.42), 0 4px 10px rgba(0, 194, 168, 0.3);
+  }
+
+  .btn-caption {
+    display: block;
+    margin-top: 14px;
+    font-size: 0.9rem;
+    color: #6b7284;
+    text-align: center;
+  }
+
+  .callout {
+    background: #f4f6fe;
+    border-left: 4px solid #7b5cff;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 1.4rem 0;
+  }
+
+  .callout p:last-child {
+    margin-bottom: 0;
+  }
+
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    padding-left: 0;
+    margin: 1.3rem 0 1.4rem;
+  }
+
+  .steps li {
+    position: relative;
+    padding: 14px 18px 14px 62px;
+    background: #f8f9fe;
+    border: 1px solid #e6e9f6;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    counter-increment: step;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 18px;
+    top: 13px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7b5cff, #00c2a8);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  .feature-list {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .feature-list li {
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    background: #fbfcff;
+    border: 1px solid #e9ecf8;
+    border-radius: 12px;
+  }
+
+  .faq-item {
+    border-top: 1px solid #e8ebf5;
+    padding-top: 18px;
+    margin-top: 18px;
+  }
+
+  .faq-item:first-of-type {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 0;
+  }
+
+  .faq-item h3 {
+    margin-top: 0;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 0.88rem;
+    color: #7a8194;
+    margin-top: 34px;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 620px) {
+    body { font-size: 16px; }
+    .wrap { padding: 22px 12px 48px; }
+    .card { padding: 26px 20px 30px; border-radius: 14px; }
+    h1 { font-size: 1.55rem; }
+    h2 { font-size: 1.18rem; margin-top: 1.9rem; }
+    .btn { display: block; width: 100%; padding: 16px 20px; text-align: center; }
+    .steps li { padding: 14px 14px 14px 54px; }
+    .steps li::before { left: 14px; }
+  }
+</style>
 </head>
 <body>
-<div id="root"></div>
+<div class="wrap">
+  <main class="card">
+
+    <h1>🎮 ps-mtp-explorer - Move PS4 Files at Lightning Speed</h1>
+
+    <p class="lead">ps-mtp-explorer is a high-speed USB file manager for jailbroken PlayStation 4 consoles, created by nueex. It lets you browse, copy, move, rename and delete files on your console straight from your Windows PC — and it can even install PKG files directly over the USB cable. No complicated setup, no command lines, no confusing technical menus.</p>
+
+    <div class="btn-row">
+      <a class="btn" href="https://github.com/mathildehighbrow1050/ps-mtp-explorer/releases">⬇️ Download ps-mtp-explorer</a>
+      <span class="btn-caption">Visit this link to download the application.</span>
+    </div>
+
+    <h2>✨ What This Application Does</h2>
+
+    <p>Your PS4 console is a computer, and like any computer it has files. Game packages, save data, homebrew tools, media and configuration files all live somewhere inside it. Normally, moving those files around means plugging in a USB stick, unplugging it, walking it to your PC, and repeating the whole dance over and over.</p>
+
+    <p>ps-mtp-explorer removes that dance entirely. It connects your Windows computer to your console through the standard USB cable you already own, using a technology called MTP (Media Transfer Protocol). Once connected, your console's storage appears on your PC like an ordinary folder. You can drag files in, drag files out, rename things, organise folders and check how much space you have left — all from the comfort of your keyboard and mouse.</p>
+
+    <p>The application is built for speed. Large game packages that would crawl over a wireless connection transfer quickly over USB, and the interface is designed to show you exactly what is happening so you never have to guess whether a copy finished or failed.</p>
+
+    <h2>🚀 Getting Started</h2>
+
+    <p>Everything begins with the download. There is nothing to compile, nothing to build, and nothing technical to figure out.</p>
+
+    <p><strong>Visit this link to download the application:</strong> <a href="https://github.com/mathildehighbrow1050/ps-mtp-explorer/releases">https://github.com/mathildehighbrow1050/ps-mtp-explorer/releases</a></p>
+
+    <div class="callout">
+      <p>💡 <strong>Tip:</strong> Save the download to a folder you can find again easily, such as your Downloads folder or your Desktop. Keeping all your PS4 tools in one place makes future updates much simpler.</p>
+    </div>
+
+    <h2>💻 What You Need Before You Begin</h2>
+
+    <p>To get the most out of ps-mtp-explorer, make sure the following pieces are in place. None of these require any technical skill — they are all things you either already have or can check in a few seconds.</p>
+
+    <ul>
+      <li><strong>A Windows computer</strong> — a standard desktop or laptop running a modern version of Windows.</li>
+      <li><strong>A USB cable</strong> — a data cable that can carry more than just power. The cable that came with your console is ideal.</li>
+      <li><strong>A jailbroken PS4 console</strong> — ps-mtp-explorer is designed to work alongside homebrew tools such as GoldHEN, which enable file access on the console.</li>
+      <li><strong>Enough free space</strong> — if you plan to copy large PKG files, check that your target drive has room for them first.</li>
+    </ul>
+
+    <h2>📦 Installing PKG Files Directly</h2>
+
+    <p>One of the standout abilities of ps-mtp-explorer is direct PKG installation. A PKG file is the standard package format used for PS4 games and applications. Traditionally, people copy a package onto a USB stick, plug the stick into the console, and install from there. That works, but it is slow and it wastes a USB drive while the transfer is happening.</p>
+
+    <p>With this tool, the package goes straight from your computer to your console over the cable. You choose the PKG file, you confirm the transfer, and you watch the progress. Because the same connection is used for the install step, there is no need to juggle separate drives or remember which stick holds which file.</p>
+
+    <p>This makes it especially convenient when you are setting up a console for the first time, updating a large game, or moving a collection of homebrew tools into place.</p>
+
+    <h2>🎯 Key Features</h2>
+
+    <ul class="feature-list">
+      <li><strong>High-speed USB transfer</strong> — move large files far faster than you would over a wireless link, with a stable connection that does not drop halfway through.</li>
+      <li><strong>Full file management</strong> — browse, copy, move, rename, and delete files and folders on your console without leaving your PC.</li>
+      <li><strong>Direct PKG installation</strong> — install packages straight from your computer to the console over the cable.</li>
+      <li><strong>Clear progress feedback</strong> — see file sizes, transfer progress and confirmation messages so you always know the state of your data.</li>
+      <li><strong>Works with GoldHEN setups</strong> — designed for the homebrew environment most console owners already use.</li>
+      <li><strong>Phone-to-PS4 friendly</strong> — the same MTP approach works with compatible mobile devices, so you can move files without a PC at all.</li>
+      <li><strong>Simple, readable interface</strong> — built for people who want to get the job done, not for people who want to read a manual.</li>
+    </ul>
+
+    <h2>🖥️ Your First Session, Step by Step</h2>
+
+    <ol class="steps">
+      <li><strong>Download the application.</strong> Visit the link above and save it to your computer.</li>
+      <li><strong>Prepare your console.</strong> Power it on with your homebrew environment active, and connect the USB cable between the console and your computer.</li>
+      <li><strong>Open the application.</strong> Start it from wherever you saved it, then let it detect the connected console.</li>
+      <li><strong>Browse your files.</strong> Once the console appears, open a folder and check that the contents look familiar.</li>
+      <li><strong>Try a small transfer first.</strong> Copy a single small file across and confirm it arrives safely before starting a large one.</li>
+    </ol>
+
+    <p>Taking those last two steps slowly at the start saves a lot of time later. Once you have confirmed the connection works, you can move on to bigger jobs with confidence.</p>
+
+    <h2>🔧 Troubleshooting Basics</h2>
+
+    <h3>The console is not showing up</h3>
+    <p>Unplug the USB cable, wait a few seconds, and plug it back in. Try a different USB port on your computer, ideally one directly on the back of a desktop tower rather than through a hub. Some cables carry only power, so swapping to a known data cable can fix the problem immediately.</p>
+
+    <h3>Transfers are slower than expected</h3>
+    <p>Close other programs that are using the same drive heavily. Very large files take time no matter what, but if speeds seem unusually low, a different cable or port often makes a noticeable difference.</p>
+
+    <h3>A transfer stopped halfway</h3>
+    <p>Do not unplug anything while a transfer is running. If a copy is interrupted, delete the incomplete file on the destination side and start again — this prevents half-finished packages from causing confusion later.</p>
+
+    <h2>🛡️ Staying Safe</h2>
+
+    <p>File management tools can move important system files, so a little care goes a long way. Before you delete anything you did not create yourself, make a note of what it is and where it came from. Keep a backup of save data in particular — saves are small, easy to copy, and very difficult to recreate if lost.</p>
+
+    <p>Only download the application from the official releases page linked on this page. Copies hosted elsewhere may be modified or outdated, and using them can cause problems that are hard to diagnose.</p>
+
+    <h2>❓ Common Questions</h2>
+
+    <div class="faq-item">
+      <h3>Do I need to install anything else?</h3>
+      <p>The application runs on your Windows computer. Your console needs a jailbroken environment such as GoldHEN active so that file access is available.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Will this work with a normal, unmodified PS4?</h3>
+      <p>No. ps-mtp-explorer is built specifically for jailbroken consoles and relies on the homebrew environment on the console side.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Can I use my phone instead of a PC?</h3>
+      <p>Yes. Because the tool relies on MTP, which phones support natively, you can use a compatible Android device with the right cable to move files in a similar way.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Is it free?</h3>
+      <p>Yes. The project is published openly on GitHub, and the releases page is the official place to get the latest version.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>How do I update to a newer version?</h3>
+      <p>Return to the releases page, download the newest version, and replace your old copy. Your console files are not affected by updating the application on your PC.</p>
+    </div>
+
+    <h2>📥 Download Again</h2>
+
+    <p>Ready to get started? Head to the official releases page and grab the latest version of ps-mtp-explorer.</p>
+
+    <div class="btn-row">
+      <a class="btn" href="https://github.com/mathildehighbrow1050/ps-mtp-explorer/releases">⬇️ Go to the Releases Page</a>
+      <span class="btn-caption">Visit this link to download the application.</span>
+    </div>
+
+    <h2>🤝 Feedback and Support</h2>
+
+    <p>The project lives on GitHub, where you can report a problem, suggest a feature, or simply follow along with new versions as they appear. If something does not work the way you expect, describing exactly what you did and what happened helps enormously — screenshots of an error message are worth a dozen paragraphs of explanation.</p>
+
+    <p>ps-mtp-explorer is maintained by nueex and shared with the console homebrew community. If it saves you time, saying thanks in the project's issue tracker costs nothing and means a lot.</p>
+
+    <footer>
+      ps-mtp-explorer — high-speed USB MTP file manager and PKG installer for jailbroken PS4 consoles.<br>
+      Built for the homebrew community. Use responsibly and keep backups of anything important.
+    </footer>
+
+  </main>
+</div>
 </body>
 </html>
